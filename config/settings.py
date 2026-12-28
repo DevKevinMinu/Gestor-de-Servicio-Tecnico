@@ -47,6 +47,9 @@ INSTALLED_APPS = [
 
     # Local applications
     'customers',
+
+    # Filtro de Django
+    "django_filters",
 ]
 
 MIDDLEWARE = [
