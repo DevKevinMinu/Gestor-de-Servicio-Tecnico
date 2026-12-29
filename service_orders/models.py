@@ -94,3 +94,40 @@ class ServiceOrder(models.Model):
 
         # Mostramos el número de orden y el equipo asociado
         return f"Orden #{self.id} - {self.device}"
+
+
+class ServiceOrderHistory(models.Model):
+
+    # Relacionamos cada registro del historial con una orden
+    # CASCADE significa que el historial se elimina si se elimina la orden
+    order = models.ForeignKey(
+        ServiceOrder,
+        on_delete=models.CASCADE,
+        related_name='status_history'
+    )
+
+    # Estado que se registró en este evento
+    # Reutilizamos las opciones de estado de ServiceOrder
+    status = models.CharField(
+        max_length=20,
+        choices=ServiceOrder.Status.choices
+    )
+
+    # Observación opcional sobre el cambio de estado
+    comment = models.TextField(blank=True)
+
+    # Fecha y hora en que se registró el evento
+    changed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+
+        # Nombre de la tabla en PostgreSQL
+        db_table = 'service_order_history'
+
+        # Mostramos primero los eventos más recientes
+        ordering = ['-changed_at']
+
+    def __str__(self):
+
+        # Representación legible del registro
+        return f"Orden #{self.order_id} - {self.get_status_display()}"
