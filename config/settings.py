@@ -51,8 +51,9 @@ INSTALLED_APPS = [
     # Filtro de Django
     "django_filters",
 
-    # Aplicaciones propias del proyecto
+    # Aplicaciones propias de Minusoft
     'devices',
+    'service_orders',
 ]
 
 MIDDLEWARE = [
