@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.urls import path, include
 
@@ -9,6 +8,8 @@ from rest_framework.routers import DefaultRouter
 from customers.views import CustomerViewSet
 from devices.views import DeviceViewSet
 
+# Importamos el ViewSet de órdenes de servicio
+from service_orders.views import ServiceOrderViewSet
 
 # Creamos un router central para nuestra API
 router = DefaultRouter()
@@ -27,6 +28,12 @@ router.register(
     basename='device'
 )
 
+# Registramos el módulo de órdenes de servicio
+router.register(
+    r'service-orders',
+    ServiceOrderViewSet,
+    basename='service-order'
+)
 
 urlpatterns = [
 
